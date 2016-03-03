@@ -31,7 +31,7 @@ self.socket.reconnectionStrategy = .None
 If you have defined a `reconnectionStrategy`, then you can also be notified when a reconnection is about to occur and cancel this attempt, as shown below:
 
 ```swift
-self.socket.onReconnect = {
+self.socket.willReconnect = {
 
   if (someConditionToNotReconnect) {
      return false 
