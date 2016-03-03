@@ -6,22 +6,22 @@ Several options are available:
 
 1. Exponential Backoff
 ```swift
-self.socket.reconnectionStrategy = .ExponentialBackoff(maxRetries: 30, maxIntervalTime: 10)
+self.client.reconnectionStrategy = .ExponentialBackoff(maxRetries: 30, maxIntervalTime: 10)
 ```
 
 2. Logarithmic Backoff
 ```swift
-self.socket.reconnectionStrategy = .LogarithmicBackoff(maxRetries: 30, maxIntervalTime: 10)
+self.client.reconnectionStrategy = .LogarithmicBackoff(maxRetries: 30, maxIntervalTime: 10)
 ```
 
 3. Linear
 ```swift
-self.socket.reconnectionStrategy = .Linear(maxRetries: 30, maxIntervalTime: 10)
+self.client.reconnectionStrategy = .Linear(maxRetries: 30, maxIntervalTime: 10)
 ```
 
 4. None
 ```swift
-self.socket.reconnectionStrategy = .None
+self.client.reconnectionStrategy = .None
 ```
 
 `maxIntervalTime` in this case is the maximum time interval between requests.
@@ -31,7 +31,7 @@ self.socket.reconnectionStrategy = .None
 If you have defined a `reconnectionStrategy`, then you can also be notified when a reconnection is about to occur and cancel this attempt, as shown below:
 
 ```swift
-self.socket.willReconnect = {
+self.client.willReconnect = {
 
   if (someConditionToNotReconnect) {
      return false 
